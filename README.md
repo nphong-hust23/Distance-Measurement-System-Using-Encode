@@ -35,4 +35,4 @@ The physical distance conversion is managed inside the firmware layer by mapping
 
 | Equation | Parameter Definitions |
 | :--- | :--- |
-| $$\text{Distance (mm)} = \frac{\text{Timer Counter}}{\text{ENCODER\_PPR} \times \text{ENCODER\_X}} \times \text{ENCODER\_CIRC\_MM}$$ | • **Timer Counter**: Raw ticks from `TIM2` peripheral.<br>• **ENCODER_PPR**: Pulses Per Revolution of the sensor.<br>• **ENCODER_X**: Quadrature multiplication factor (4x decoding mode).<br>• **ENCODER_CIRC_MM**: Wheel circumference in millimeters. |
+| $$\text{Distance (mm)} = \frac{\text{Timer Counter}}{\text{ENCODER}\_\text{PPR} \times \text{ENCODER}\_\text{X}} \times \text{ENCODER}\_\text{CIRC}\_\text{MM}$$ | • **Timer Counter**: Raw ticks from `TIM2` peripheral.<br>• **ENCODER_PPR**: Pulses Per Revolution of the sensor.<br>• **ENCODER_X**: Quadrature multiplication factor (4x decoding mode).<br>• **ENCODER_CIRC_MM**: Wheel circumference in millimeters. |
