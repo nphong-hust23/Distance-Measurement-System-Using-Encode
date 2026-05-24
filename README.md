@@ -1,2 +1,41 @@
-# Distance-Measurement-System-Using-Encode
-STM32-based embedded system using hardware Timer Encoder Mode to measure real-time distance and average velocity, displaying results on an I2C 16x02 LCD.
+# STM32 Encoder Distance & Velocity Measurement System
+
+An embedded firmware project developed for the STM32F4 platform that implements high-precision distance and average velocity tracking using a rotary incremental encoder and hardware-level signal processing.
+
+## 🚀 Key Features
+
+- **Hardware-Driven Pulse Counting:** Configures `TIM2` in Encoder Mode (`TIM_ENCODERMODE_TI12`) to capture quadrature signals on Channels A/B automatically, minimizing CPU overhead.
+- **Hardware Noise Filtering:** Implements an input capture filter (`ICFilter = 3`) to eliminate mechanical bounce and electrical noise from the encoder signals.
+- **Real-Time Kinematics:** Calculates precise real-time distance ($mm$) and tracks average velocity ($mm/s$) computed over a 5-second sampling window.
+- **Optimized Floating-Point Formatting:** Formats and prints floating-point metrics (`float`) to the screen using robust integer-splitting techniques (`sprintf`) to avoid heavy standard library overhead.
+- **I2C Display Integration:** Streamlines output onto a 16x02 LCD backplane using the STM32 HAL I2C master driver (`hi2c1` at 100 kHz).
+- **Hardware Interrupt / Reset Button:** Features a manual reset via GPIO pin `PA7` with software-debounce logic to re-zero the encoder tracking instantly.
+
+## 🛠️ Hardware & Peripheral Configuration
+
+### 1. Peripherals
+- **TIM2:** Encoder Mode (TI12), Max Period (`4294967295`), Rising Edge Polarity for both channels.
+- **I2C1:** Standard Mode (100k Bits/s), 7-bit addressing, driving the PCF8574 LCD adapter (Slave Address: `0x4E`).
+- **GPIOA (Pin 7):** Input with internal Pull-up resistor (`GPIO_PULLUP`) for the Reset Button.
+- **GPIOC (Pin 13):** Output Push-Pull (`GPIO_MODE_OUTPUT_PP`) to drive the onboard status LED.
+
+### 2. Clock Tree Configuration
+- Powered by the High-Speed Internal (**HSI**) oscillator.
+- Core CPU System Clock (SYSCLK) configured up to **100 MHz** via the main PLL loop.
+
+## 📂 Repository Structure
+
+- `main.c` — Main application life cycle, peripheral initializations, calculation loop, and button polling.
+- `Timer.c` / `Timer.h` — Encoder driving layer, handles hardware start/reset, ticks calculation, and mathematical conversion to millimeters ($mm$).
+- `lcd.c` / `lcd.h` — Driver for the 16x02 LCD character display via 4-bit data streaming packed inside I2C frames.
+
+## 📐 Mathematical Formulation
+
+The physical distance conversion is managed inside the firmware layer by mapping the hardware encoder counter directly against the mechanical wheel profile:
+
+$$\text{Distance (mm)} = \frac{\text{Timer Counter}}{\text{ENCODER\_PPR} \times \text{ENCODER\_X}} \times \text{ENCODER\_CIRC\_MM}$$
+
+*Where:*
+- `ENCODER_PPR`: Pulses Per Revolution of your sensor.
+- `ENCODER_X`: Quadrature multiplication factor (e.g., 4x decoding mode).
+- `ENCODER_CIRC_MM`: The physical circumference of the measuring wheel in millimeters.
