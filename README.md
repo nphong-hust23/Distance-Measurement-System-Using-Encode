@@ -31,11 +31,8 @@ An embedded firmware project developed for the STM32F4 platform that implements 
 
 ## 📐 Mathematical Formulation
 
-The physical distance conversion is managed inside the firmware layer by mapping the hardware encoder counter directly against the mechanical wheel profile:
+The physical distance conversion is managed inside the firmware layer by mapping the hardware encoder counter directly against the mechanical wheel profile using the following structured formulation:
 
-$$\text{Distance (mm)} = \frac{\text{Timer Counter}}{\text{ENCODER\_PPR} \times \text{ENCODER\_X}} \times \text{ENCODER\_CIRC\_MM}$$
-
-*Where:*
-- `ENCODER_PPR`: Pulses Per Revolution of your sensor.
-- `ENCODER_X`: Quadrature multiplication factor (e.g., 4x decoding mode).
-- `ENCODER_CIRC_MM`: The physical circumference of the measuring wheel in millimeters.
+| Equation | Parameter Definitions |
+| :--- | :--- |
+| $$\text{Distance (mm)} = \frac{\text{Timer Counter}}{\text{ENCODER\_PPR} \times \text{ENCODER\_X}} \times \text{ENCODER\_CIRC\_MM}$$ | • **Timer Counter**: Raw ticks from `TIM2` peripheral.<br>• **ENCODER_PPR**: Pulses Per Revolution of the sensor.<br>• **ENCODER_X**: Quadrature multiplication factor (4x decoding mode).<br>• **ENCODER_CIRC_MM**: Wheel circumference in millimeters. |
