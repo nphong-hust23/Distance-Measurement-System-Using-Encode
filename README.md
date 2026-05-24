@@ -2,7 +2,7 @@ STM32 Encoder Distance & Velocity Measurement System
 
 An embedded firmware project developed for the STM32 platform (such as STM32F4) that implements high-precision distance and average velocity tracking using a rotary incremental encoder and hardware-level signal processing.
 
-🚀 Key Features
+## 🚀 Key Features
 
 Hardware-Driven Pulse Counting: Configures TIM2 in Encoder Mode (TIM_ENCODERMODE_TI12) to capture quadrature signals on Channels A/B automatically, minimizing CPU overhead.
 
@@ -16,7 +16,7 @@ I2C Display Integration: Streamlines output onto a 16x02 LCD backplane using the
 
 Hardware Interrupt / Reset Button: Features a manual reset via GPIO pin PA7 with software-debounce logic to re-zero the encoder tracking instantly.
 
-🛠️ Hardware & Peripheral Configuration
+## 🛠️ Hardware & Peripheral Configuration
 
 1. Peripherals
 
@@ -34,7 +34,7 @@ Powered by the High-Speed Internal (HSI) oscillator.
 
 Core CPU System Clock (SYSCLK) configured up to 100 MHz via the main PLL loop.
 
-📂 Repository Structure
+## 📂 Repository Structure
 
 main.c — Main application life cycle, peripheral initializations, calculation loop, and button polling.
 
@@ -42,7 +42,7 @@ Timer.c / Timer.h — Encoder driving layer, handles hardware start/reset, ticks
 
 lcd.c / lcd.h — Driver for the 16x02 LCD character display via 4-bit data streaming packed inside I2C frames.
 
-📐 Mathematical Formulation
+## 📐 Mathematical Formulation
 
 The physical distance conversion is managed inside the firmware layer by mapping the hardware encoder counter directly against the mechanical wheel profile using the following structured formulation:
 
